@@ -15,7 +15,16 @@ app.use(express.static('public'));
 // Google Sheets setup
 const SPREADSHEET_ID = '1CgiIKJB_ydcK5RlaHR3ZhgbLDlgkoLVmeJi5fuzVCzU';
 
-const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT);
+// Parse credentials from environment
+let credentials;
+if (process.env.GOOGLE_SERVICE_ACCOUNT_B64) {
+  const decoded = Buffer.from(process.env.GOOGLE_SERVICE_ACCOUNT_B64, 'base64').toString('utf8');
+  credentials = JSON.parse(decoded);
+} else if (process.env.GOOGLE_SERVICE_ACCOUNT) {
+  credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT);
+} else {
+  throw new Error('Missing Google service account credentials');
+}
 
 async function appendToSheet(data) {
   const auth = new google.auth.JWT({

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Preferences</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .description {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .radio-option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .radio-option input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .radio-option input[type="radio"]:checked + span {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error-message {
+            display: none;
+            background: #f8d7da;
+            color: #721c24;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Event Preferences</h1>
+        <p class="subtitle">Please fill out your preferences for the upcoming event</p>
+
+        <div id="successMessage" class="success-message">
+            Thank you! Your response has been submitted successfully.
+        </div>
+
+        <div id="errorMessage" class="error-message">
+            There was an error submitting your response. Please try again.
+        </div>
+
+        <form id="eventForm">
+            <!-- Fajita Preference -->
+            <div class="form-group">
+                <label>
+                    Fajita Preference <span class="required">*</span>
+                </label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="fajita" value="Chicken" required>
+                        <span>Chicken</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="fajita" value="Steak" required>
+                        <span>Steak</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="fajita" value="Shrimp" required>
+                        <span>Shrimp</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="fajita" value="Veggie" required>
+                        <span>Veggie</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Alcohol Preference -->
+            <div class="form-group">
+                <label>
+                    Alcohol Preference <span class="required">*</span>
+                </label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="alcohol" value="Tequila" required>
+                        <span>Tequila</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="alcohol" value="Other" required>
+                        <span>Other</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Boat Day -->
+            <div class="form-group">
+                <label>
+                    Boat Day <span class="required">*</span>
+                </label>
+                <p class="description">If yes, Venmo max $90</p>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="boat" value="Yes" required>
+                        <span>Yes</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="boat" value="No" required>
+                        <span>No</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Dietary Restrictions -->
+            <div class="form-group">
+                <label for="dietary">Dietary Restrictions</label>
+                <textarea 
+                    id="dietary" 
+                    name="dietary" 
+                    placeholder="Enter any dietary restrictions or allergies..."
+                ></textarea>
+            </div>
+
+            <!-- T-Shirt Size -->
+            <div class="form-group">
+                <label>T-Shirt Size</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="tshirt" value="XS">
+                        <span>XS</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="tshirt" value="S">
+                        <span>S</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="tshirt" value="M">
+                        <span>M</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="tshirt" value="L">
+                        <span>L</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="tshirt" value="XL">
+                        <span>XL</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="tshirt" value="XXL">
+                        <span>XXL</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Email (optional) -->
+            <div class="form-group">
+                <label for="email">Email Address (optional)</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    placeholder="your.email@example.com"
+                >
+            </div>
+
+            <button type="submit" id="submitBtn">Submit Response</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('eventForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const response = await fetch('/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    successMessage.style.display = 'block';
+                    e.target.reset();
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                    }, 5000);
+                } else {
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                errorMessage.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Response';
+            }
+        });
+    </script>
+</body>
+</html>
